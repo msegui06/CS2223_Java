@@ -1,0 +1,14 @@
+1. ForwardElimination fails to provide a solution for the following system of equations because
+after eliminating the rows in the first column to create the first pivot, the second row is left
+with a pivot of 0 in position M(2,2). Since ForwardElimination does not include code that will swap
+the rows, it will try to divide the row by the 0 pivot, causing an error. BetterForwardElimination
+remedies this by including the partial pivoting modification that checks if the current pivot is
+non-zero compared to the row below it. If the current pivot is 0 but the row below it is non-zero,
+the rows will be swapped to avoid 0 as a pivot.
+
+2. BetterForwardElimination fails here because it assumes that each row contains a pivot, causing
+it to fail if there is linear dependency in the system of equations. To remedy this shortcoming in
+the algorithm, by including code that skips columns that are all zeros. If the current row and the
+following rows all have a 0 in that column, increment the column index and proceed to calculate the
+rest of the pivots in the matrix. In the end, all pivots that are null/do not have a set value, set
+its value to infinity.
